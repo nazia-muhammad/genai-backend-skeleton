@@ -40,3 +40,11 @@ test.db
 
 # local databases
 *.db
+
+# Additional secret / private key protection
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
