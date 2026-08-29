@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ "main", "digitalocean-learning" ]
+    branches: [ "main", "liabify-digitalocean" ]
   pull_request:
     branches: [ "main" ]
 
