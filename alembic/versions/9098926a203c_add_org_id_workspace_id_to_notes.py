@@ -19,8 +19,8 @@ depends_on: Union[str, Sequence[str], None] = None
 def upgrade() -> None:
     # Step 1: add columns + indexes (no foreign keys yet)
     with op.batch_alter_table("notes", schema=None) as batch_op:
-        batch_op.add_column(sa.Column("org_id", sa.Integer(), nullable=True))
-        batch_op.add_column(sa.Column("workspace_id", sa.Integer(), nullable=True))
+        batch_op.add_column(sa.Column("org_id", sa.String(), nullable=True))
+        batch_op.add_column(sa.Column("workspace_id", sa.String(), nullable=True))
 
         batch_op.create_index("ix_notes_org_id", ["org_id"], unique=False)
         batch_op.create_index("ix_notes_workspace_id", ["workspace_id"], unique=False)

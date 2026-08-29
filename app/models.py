@@ -42,10 +42,10 @@ class Note(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
 
     # tenant boundary (IMPORTANT)
-    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False, index=True)
+    org_id: Mapped[str] = mapped_column(ForeignKey("organizations.id"), nullable=False, index=True)
 
     # optional grouping within org
-    workspace_id: Mapped[int | None] = mapped_column(
+    workspace_id: Mapped[str | None] = mapped_column(
         ForeignKey("workspaces.id"),
         nullable=True,
         index=True,
