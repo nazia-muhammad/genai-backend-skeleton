@@ -1,4 +1,5 @@
 import logging
+import os
 from fastapi import FastAPI, Request
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -30,12 +31,21 @@ app.include_router(memberships_router, prefix=API_PREFIX)
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000",
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # dev-friendly for now
+    allow_origins=cors_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Org-Id"],
 )
 
 @app.get("/")
