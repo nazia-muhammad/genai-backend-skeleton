@@ -13,3 +13,11 @@ class AgentQuestion(BaseModel):
 @router.post("/ask")
 def ask_agent(payload: AgentQuestion):
     return answer_question(payload.question)
+
+
+from ..agent.rag import answer_with_rag
+
+
+@router.post("/rag")
+def ask_rag(payload: AgentQuestion):
+    return answer_with_rag(payload.question)
