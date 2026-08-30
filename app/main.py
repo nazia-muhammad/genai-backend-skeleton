@@ -12,6 +12,7 @@ from .routes.workspaces import router as workspaces_router
 from .logging_middleware import add_request_id
 from .rate_limit_middleware import rate_limit_middleware
 from .routes.memberships import router as memberships_router
+from .routes.agent import router as agent_router
 from .error_schemas import ErrorResponse
 from fastapi.responses import JSONResponse
 
@@ -27,6 +28,7 @@ app.include_router(users_router, prefix=API_PREFIX)
 app.include_router(auth_router, prefix=API_PREFIX)
 app.include_router(workspaces_router, prefix=API_PREFIX)
 app.include_router(memberships_router, prefix=API_PREFIX)
+app.include_router(agent_router, prefix=API_PREFIX)
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
